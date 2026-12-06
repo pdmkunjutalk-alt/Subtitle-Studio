@@ -2894,7 +2894,7 @@ function renderGreeting() {
   const g = $('greet'); if (!g) return;
   if (!G.user) { g.hidden = true; g.innerHTML = ''; return; }
   const n = userFirstName();
-  g.innerHTML = `<span class="g-ml"><span class="g-uni">ഈശോ മിശിഹായ്ക്ക് സ്തുതിയായിരിക്കട്ടെ${n ? ',' : '!'}</span><span class="g-fml" aria-hidden="true">Cutim aninlmbv\u00a1v kvXpXnbmbncn\u00a1s\u00ab${n ? ',' : '!'}</span></span>` + (n ? ` <span class="g-name">${esc(n)}!</span>` : '');
+  g.innerHTML = `<span class="g-ml"><span class="g-uni">ഈശോ മിശിഹായ്ക്ക് സ്തുതിയായിരിക്കട്ടെ${n ? ',' : '!'}</span><span class="g-fml" aria-hidden="true">Cutim aninlmbv¡v kvXpXnbmbncn¡s«\u00a1s\u00ab${n ? ',' : '!'}</span></span>` + (n ? ` <span class="g-name">${esc(n)}!</span>` : '');
   g.hidden = false;
 }
 function renderAvatar() {

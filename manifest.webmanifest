@@ -1,0 +1,16 @@
+{
+  "name": "Kunju Talk Subtitle Studio",
+  "short_name": "Kunju Talk",
+  "description": "Subtitle studio for Kunju Talk, with Philip AI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2ead7",
+  "theme_color": "#120b17",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

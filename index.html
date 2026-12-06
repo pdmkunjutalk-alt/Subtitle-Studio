@@ -581,15 +581,15 @@ html.fml-ok .greet .g-uni { display: none; }
 .sheet-head:has(.about-logo) { justify-content: space-between; }
 
 /* ================= v4: flowing night-sky gradient, sign-in card, polish ================= */
-#home { background: #0d0616; isolation: isolate; }
+#home { background: #120b17; isolation: isolate; }
 #home::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(60% 34% at 18% 74%, rgba(255,178,60,.08), transparent 70%),
-    radial-gradient(70% 40% at 88% 88%, rgba(176,70,200,.14), transparent 70%),
-    linear-gradient(172deg, #0d0616 0%, #150829 14%, #220c3c 30%, #321150 44%, #1f0b36 58%, #150829 72%, #0d0616 86%, #1c0a33 100%);
+    radial-gradient(60% 34% at 18% 74%, rgba(255,178,60,.05), transparent 70%),
+    radial-gradient(70% 40% at 88% 88%, rgba(154,71,184,.12), transparent 70%),
+    linear-gradient(172deg, #120b17 0%, #1b1022 14%, #281531 30%, #321a3d 44%, #231230 58%, #1a1021 72%, #120b17 86%, #1d1126 100%);
   background-size: 100% 100%, 100% 100%, 100% 330%; animation: nightflow 22s ease-in-out infinite alternate; }
 #home::after { content: ''; position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; z-index: 0; pointer-events: none;
-  background: radial-gradient(50% 60% at 30% 60%, rgba(255,196,80,.06), transparent 70%), radial-gradient(45% 55% at 75% 45%, rgba(140,60,190,.16), transparent 72%);
+  background: radial-gradient(50% 60% at 30% 60%, rgba(255,196,80,.04), transparent 70%), radial-gradient(45% 55% at 75% 45%, rgba(154,71,184,.12), transparent 72%);
   filter: blur(18px); animation: nightdrift 17s ease-in-out infinite alternate; }
 @keyframes nightflow { 0% { background-position: 0 0, 0 0, 0 0; } 100% { background-position: 0 0, 0 0, 0 100%; } }
 @keyframes nightdrift { 0% { transform: translate3d(-6%, 4%, 0) scale(1); } 100% { transform: translate3d(8%, -8%, 0) scale(1.18); } }

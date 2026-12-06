@@ -2610,7 +2610,7 @@ function openAbout() {
 //  hidden "app data" space in Google Drive (scope drive.appdata): only this app can
 //  read it, and nobody else can see it.
 // =====================================================================
-const GOOGLE_CLIENT_ID = 'PASTE_YOUR_CLIENT_ID.apps.googleusercontent.com';   // <-- paste your OAuth Client ID here
+const GOOGLE_CLIENT_ID = '1020110214736-5nt18v5ai4l12idmsj5esr103ffgod1l.apps.googleusercontent.com';   // <-- paste your OAuth Client ID here
 const G_SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.appdata';
 const G = { token: '', exp: 0, client: null, user: null, pending: null, inflight: null };
 try { G.user = JSON.parse(localStorage.getItem('kunju_google_user') || 'null'); } catch(e) {}

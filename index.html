@@ -2992,7 +2992,13 @@ async function pullSettings() {
   const p = JSON.parse(await driveRead(f[0].id));
   if (!p || p.app !== 'kunju-settings') { await pushSettings(); return; }
   let localAt = 0; try { localAt = Number(localStorage.getItem('kunju_settings_at')) || 0; } catch(e) {}
-  if (localAt > (Number(p.updatedAt) || 0)) { await pushSettings(); return; }          // this device has newer settings
+  if (localAt > (Number(p.updatedAt) || 0)) {                                         // this device has newer settings
+    if (!GEMINI_API_KEY && typeof p.geminiKey === 'string' && p.geminiKey) {         // but never wipe a saved key with an empty one
+      GEMINI_API_KEY = p.geminiKey; try { localStorage.setItem('kunju_gemini_key', GEMINI_API_KEY); } catch(e) {}
+      updateKeyIndicator(); $('api-key-input').value = GEMINI_API_KEY; showToast('Your key was loaded from Google Drive');
+    }
+    await pushSettings(); return;
+  }
   if (typeof p.geminiKey === 'string' && p.geminiKey) { GEMINI_API_KEY = p.geminiKey; try { localStorage.setItem('kunju_gemini_key', GEMINI_API_KEY); } catch(e) {} }
   if (p.rules) { QC = sanitizeQc(p.rules); try { localStorage.setItem('kunju_qc', JSON.stringify(QC)); } catch(e) {} }
   if (p.style) { SubStyle = sanitizeStyle(p.style); saveStyle(); syncStyleControls(); applyStyle(); positionOverlay(); }

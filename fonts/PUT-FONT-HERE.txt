@@ -1,0 +1,3 @@
+Copy your font file here, named exactly:
+  FML-Nandhidha.ttf   (or FML-Nandhidha.woff2)
+Then upload the whole folder again. The greeting uses it automatically.

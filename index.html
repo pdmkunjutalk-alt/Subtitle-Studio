@@ -721,6 +721,20 @@ html.fml-ok .greet .g-uni { display: none; }
 .gate h3 { padding-top: 2px; }
 .rc, .mf { box-shadow: 0 10px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.1); }
 .sec-title { letter-spacing: .005em; }
+
+/* ================= v6: simple, elegant sign-in ================= */
+#home:not(.signed-in) .hero { min-height: max(400px, calc(100vh - 330px)); }
+.gate { padding: 6px 4px 6px; margin-top: 0; text-align: left; border: 0; border-radius: 0; background: none !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+.gate::before { display: none; }
+.gate h3 { margin: 0; padding: 0; font: 800 clamp(38px, 11.5vw, 48px)/1.04 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -.028em; color: #fff; text-shadow: 0 4px 28px rgba(10,0,25,.55); }
+.gate .gate-sub { max-width: none; margin: 14px 0 26px; font: italic 500 18px/1.4 'Fraunces', Georgia, serif; color: #e6d9f0; letter-spacing: .005em; }
+.gate .gbtn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 60px; padding: 0 22px 0 10px; border: 0; border-radius: 999px; color: #2a0f3a; font: 700 16.5px 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: .005em; background: linear-gradient(105deg, #ffe27a 0%, #ffb000 58%, #f58a1f 100%); box-shadow: 0 16px 36px rgba(245,138,31,.36), inset 0 1px 0 rgba(255,255,255,.6); }
+.gate .gbtn::after { display: none; }
+.gate .gbtn::before { content: ''; position: absolute; top: 0; bottom: 0; width: 60px; left: -90px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: shine 4.5s 1.4s ease-in-out infinite; }
+.gate .g-logo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(80,30,0,.28); }
+.gate .g-logo svg { width: 22px; height: 22px; margin: 0; }
+.gate .g-txt { position: relative; padding-right: 22px; }
+.gate small { margin: 16px 8px 0; text-align: center; color: #c9b8d8; font-size: 12px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -765,11 +779,10 @@ html.fml-ok .greet .g-uni { display: none; }
       </div>
 
       <div class="gate" id="home-gate">
-        <h3>Sign in to begin</h3>
-        <p>Use your Google account to open Kunju Talk Subtitle Studio. Your Gemini key, rules and project backups stay private in your own Google Drive.</p>
-        <ul class="gate-perks" aria-hidden="true"><li><i data-i="save"></i>Drive backups</li><li><i data-i="sparkle"></i>Philip AI</li><li><i data-i="eye"></i>Private</li></ul>
-        <button class="gbtn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</button>
-        <small>You stay signed in on this device until you sign out.</small>
+        <h3>Let’s<br>get started</h3>
+        <p class="gate-sub">For Christ and His Church</p>
+        <button class="gbtn" onclick="googleSignIn()" aria-label="Sign in with Google"><span class="g-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><span class="g-txt">Sign in with Google</span></button>
+        <small>Your key and backups stay in your own Google Drive.</small>
       </div>
 
       <div id="home-main">
@@ -2894,7 +2907,7 @@ function renderGreeting() {
   const g = $('greet'); if (!g) return;
   if (!G.user) { g.hidden = true; g.innerHTML = ''; return; }
   const n = userFirstName();
-  g.innerHTML = `<span class="g-ml"><span class="g-uni">ഈശോ മിശിഹായ്ക്ക് സ്തുതിയായിരിക്കട്ടെ${n ? ',' : '!'}</span><span class="g-fml" aria-hidden="true">Cutim aninlmbv¡v kvXpXnbmbncn¡s«\u00a1s\u00ab${n ? ',' : '!'}</span></span>` + (n ? ` <span class="g-name">${esc(n)}!</span>` : '');
+  g.innerHTML = `<span class="g-ml"><span class="g-uni">ഈശോ മിശിഹായ്ക്ക് സ്തുതിയായിരിക്കട്ടെ${n ? ',' : '!'}</span><span class="g-fml" aria-hidden="true">Cutim aninlmbv¡v kvXpXnbmbncn¡s«${n ? ',' : '!'}</span></span>` + (n ? ` <span class="g-name">${esc(n)}!</span>` : '');
   g.hidden = false;
 }
 function renderAvatar() {
